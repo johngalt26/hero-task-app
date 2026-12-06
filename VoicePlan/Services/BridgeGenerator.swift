@@ -11,6 +11,11 @@ struct BridgeGenerator: PlanGenerator {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "content-type")
         request.timeoutInterval = 120
+        // Optional shared token, only needed when the bridge runs with BRIDGE_TOKEN (LAN mode).
+        if let token = UserDefaults.standard.string(forKey: "bridge_token")?
+            .trimmingCharacters(in: .whitespacesAndNewlines), !token.isEmpty {
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
+        }
         request.httpBody = try JSONSerialization.data(withJSONObject: ["transcript": transcript])
 
         let data: Data

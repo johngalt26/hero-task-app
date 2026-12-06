@@ -948,7 +948,7 @@ struct MacCaptureSheet: View {
                 }
             }
         } else {
-            Text("VD: \"Mai gọi supplier in ấn, chuẩn bị design Tết, họp team 2h chiều\"")
+            Text("VD: \"Mai đi chợ mua đồ ăn, gửi email cho bạn, họp 2h chiều\"")
                 .font(.system(size: 12))
                 .italic()
                 .foregroundStyle(theme.text3)
@@ -968,7 +968,7 @@ struct MacCaptureSheet: View {
                     .background(theme.dark ? Color.white.opacity(0.04) : Color.black.opacity(0.03),
                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 if textInput.isEmpty {
-                    Text("Gõ việc cần làm. VD: \"Mai gọi supplier, họp team 2h chiều...\"")
+                    Text("Gõ việc cần làm. VD: \"Mai đi chợ, email cho bạn, họp 2h chiều...\"")
                         .font(.system(size: 14))
                         .foregroundStyle(theme.text3)
                         .padding(.horizontal, 18).padding(.vertical, 20)

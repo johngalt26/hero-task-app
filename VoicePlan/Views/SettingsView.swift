@@ -153,10 +153,18 @@ struct APISettingsSheet: View {
     @AppStorage("llm_provider") private var provider: String = "openai"
     @AppStorage("openai_api_key") private var openaiKey: String = ""
     @AppStorage("anthropic_api_key") private var anthropicKey: String = ""
+    @AppStorage("bridge_token") private var bridgeToken: String = ""
 
     var body: some View {
         NavigationStack {
             Form {
+                #if os(iOS)
+                Section("Claude bridge token") {
+                    SecureField("BRIDGE_TOKEN", text: $bridgeToken).textContentType(.password)
+                    Text("Chỉ cần khi chạy bridge với HOST=<LAN IP> và BRIDGE_TOKEN để dùng trên iPhone thật. Để trống khi dùng Simulator (localhost).")
+                        .font(.caption).foregroundStyle(theme.text2)
+                }
+                #endif
                 Section {
                     Picker("Provider", selection: $provider) {
                         Text("OpenAI").tag("openai")

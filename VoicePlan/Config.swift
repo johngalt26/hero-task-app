@@ -2,16 +2,20 @@ import Foundation
 
 enum Config {
     // MARK: - Generation backend
-    // true  → dùng local Claude CLI bridge (không cần API key). Chạy `scripts/start-bridge.sh` trên Mac.
-    // false → dùng Claude API trực tiếp (cần dán key bên dưới).
-    static let useClaudeCLIBridge = true
+    // iOS:   luôn dùng local Claude CLI bridge (BridgeGenerator). Chạy `scripts/start-bridge.sh` trên Mac.
+    // macOS: dùng API key nhập trong Settings (OpenAI / Anthropic); nếu không có key thì gọi thẳng
+    //        `claude` CLI qua login shell (DirectCLIGenerator), không cần bridge.
 
     // Bridge server URL. Simulator thấy Mac localhost trực tiếp.
-    // Nếu chạy trên iPhone thật, đổi thành LAN IP của Mac, vd "http://<your-mac-lan-ip>:8787".
+    // LƯU Ý: bridge mặc định CHỈ listen trên 127.0.0.1 (localhost-only). iPhone thật KHÔNG kết nối được
+    // chỉ bằng cách đổi URL này thành LAN IP của Mac. Muốn dùng iPhone thật, phải chạy bridge với
+    // HOST=<LAN IP> và BRIDGE_TOKEN=<token> (xem README / scripts/claude-bridge.mjs), rồi nhập cùng token
+    // trong Settings → API của app, và đổi URL này thành "http://<your-mac-lan-ip>:8787".
     static let bridgeURL = "http://localhost:8787"
 
-    // MARK: - Direct API mode (chỉ cần nếu useClaudeCLIBridge = false)
-    // Lấy key tại: https://console.anthropic.com/settings/keys
+    // MARK: - API keys
+    // KHÔNG dán key vào file này (file được commit). Nhập key trong màn hình Settings → API của app
+    // (lưu local qua AppStorage / UserDefaults). Giữ giá trị này rỗng.
     static let claudeAPIKey = ""
     static let claudeModel = "claude-sonnet-4-6"
 

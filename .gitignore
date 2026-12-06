@@ -22,8 +22,5 @@ Package.resolved
 # CocoaPods
 Pods/
 
-# API keys — KHÔNG commit file này
-VoicePlan/Config.swift.local
-
 # macOS
 .DS_Store

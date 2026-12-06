@@ -168,7 +168,7 @@ struct NewPlanSheet: View {
 
     private var transcriptScroll: some View {
         ScrollView {
-            Text(recognizer.transcript.isEmpty ? "Nhấn mic và bắt đầu nói. VD: \"Ngày mai cần gọi supplier in ấn, chuẩn bị design cho campaign Tết, họp team lúc 2 giờ chiều\"..." : recognizer.transcript)
+            Text(recognizer.transcript.isEmpty ? "Nhấn mic và bắt đầu nói. VD: \"Ngày mai đi chợ mua đồ ăn, gửi email cho bạn, họp lúc 2 giờ chiều\"..." : recognizer.transcript)
                 .font(.body)
                 .foregroundStyle(recognizer.transcript.isEmpty ? .secondary : .primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -187,7 +187,7 @@ struct NewPlanSheet: View {
                 .scrollContentBackground(.hidden)
                 .padding(8)
             if textInput.isEmpty {
-                Text("Gõ việc cần làm. VD: \"Mai gọi supplier, họp team 2h chiều, chuẩn bị design Tết...\"")
+                Text("Gõ việc cần làm. VD: \"Mai đi chợ, email cho bạn, họp 2h chiều...\"")
                     .font(.body)
                     .foregroundStyle(.tertiary)
                     .padding(.horizontal, 14)
